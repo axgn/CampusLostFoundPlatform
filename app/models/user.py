@@ -20,6 +20,8 @@ class User(db.Model):
 
     is_banned = db.Column(db.Boolean, default=False)
 
+    is_verified = db.Column(db.Boolean, default=False)
+
     def set_password_hash(self, password):
         self.password_hash = generate_password_hash(password)
 

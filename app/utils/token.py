@@ -1,4 +1,5 @@
 import datetime
+import email
 
 import jwt
 from itsdangerous import URLSafeTimedSerializer
@@ -25,9 +26,13 @@ def verify_token(token):
 
 
 def generate_email_token(email):
-    token = serializer.dumps(email, salt="email-confirmation-salt")
+    token = serializer.dumps(email, salt="email-confirm")
     return token
 
 
 def verify_email_token(token, max_age=3600):
-    return serializer.loads(token, salt="email-confirm", max_age=max_age)
+    try:
+        email = serializer.loads(token, salt="email-confirm", max_age=max_age)
+        return email
+    except Exception as e:
+        return None

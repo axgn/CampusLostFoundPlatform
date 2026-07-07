@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
-from services import auth_service
 
 from app.schemas.auth import LoginSchema, RegisterSchema
+from app.services import auth_service
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -40,5 +40,7 @@ def verify():
 
     result = auth_service.verify(token)
 
+    if result["code"] != 10000:
+        return jsonify(result), 400
 
-    return {"msg": "verified"}
+    return jsonify(result), 200

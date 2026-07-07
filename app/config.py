@@ -4,14 +4,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
-    
-    print(f"DB_HOST: {os.getenv('DB_HOST')}")
-    print(f"DB_PORT: {os.getenv('DB_PORT')}")
-    print(f"DB_USER: {os.getenv('DB_USER')}")
-    print(f"DB_PASSWORD: {os.getenv('DB_PASSWORD')}")
-    print(f"DB_NAME: {os.getenv('DB_NAME')}")
 
     SQLALCHEMY_DATABASE_URI = (
         f"mysql+pymysql://"
@@ -21,3 +16,12 @@ class Config:
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # mail config
+    MAIL_SERVER = f"{os.getenv('MAIL_SERVER')}"
+    MAIL_PORT = 587
+    MAIL_USE_TLS = True
+    MAIL_USE_SSL = False
+    MAIL_USERNAME = f"{os.getenv('MAIL_USERNAME')}"
+    MAIL_PASSWORD = f"{os.getenv('MAIL_PASSWORD')}"
+    MAIL_DEFAULT_SENDER = f"{os.getenv('MAIL_USERNAME')}"
